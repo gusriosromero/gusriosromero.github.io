@@ -62,6 +62,16 @@ dd{margin:0;font-size:15px}
 .soon p{margin:0;color:var(--muted)}
 .tools{display:flex;flex-wrap:wrap;gap:10px}
 .tools span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.play{border:0;padding:0;margin:0;width:100%;cursor:pointer;display:block;font:inherit}
+.pbtn{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(10,15,30,.7);box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.pbtn::after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #fff}
+.play:hover .pbtn,.play:focus-visible .pbtn{background:var(--red)}
+.play:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+dialog.vid{border:0;padding:0;background:transparent;max-width:min(560px,94vw);width:100%;max-height:92vh}
+dialog.vid::backdrop{background:rgba(8,12,24,.82)}
+.vid .caja{background:var(--surface);border-radius:14px;padding:12px;max-height:88vh;overflow:auto}
+.vid .cerrar{display:block;margin:0 0 8px auto;background:var(--chip);color:var(--ink);border:0;border-radius:999px;padding:8px 14px;font:600 14px var(--body);cursor:pointer}
+.vid .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important}
 footer{border-top:1px solid var(--line);margin-top:20px;padding-block:28px 40px;color:var(--muted);font-size:14px}
 footer b{color:var(--ink)}
 @media (max-width:560px){header.hero{grid-template-columns:1fr;gap:18px;padding-block:32px 20px}.avatar{width:116px;height:116px}.avatar img{object-fit:cover;}.avatar span,.avatar img{width:102px;height:102px;font-size:30px}}
@@ -90,16 +100,16 @@ footer b{color:var(--ink)}
     <div class="grid">
 
       <article class="card">
-        <div class="thumb h"><img loading="lazy" src="img/presentacion.jpg" alt="Globo terráqueo con el recorrido de Paraguay a México"><span class="tag">VIDEO · 2:10</span></div>
+        <button class="thumb h play" data-ig="https://www.instagram.com/p/DfyHXkTRjpi/" aria-label="Ver el video de presentación"><img loading="lazy" src="img/presentacion.jpg" alt="Globo terráqueo con el recorrido de Paraguay a México"><span class="tag">VIDEO · 2:10</span><span class="pbtn" aria-hidden="true"></span></button>
         <div class="body">
           <h3>Presentación de la gira México 2026</h3>
           <p class="credit">Video para Acuarela Mimbi</p>
           <dl>
             <dt>El desafío</dt><dd>Presentar la quinta gira internacional con 14 bailarines en un día de rodaje. El viento no dejó volar el dron.</dd>
-            <dt>Resultado</dt><dd>Video oficial de la gira, en versión para redes y para pantalla grande.</dd>
+            <dt>Resultado</dt><dd>Video oficial de la gira, publicado por el elenco en Instagram. Hay versión para redes y para pantalla grande.</dd>
           </dl>
           <p class="ia"><b>Con IA:</b> armé el montaje y los subtítulos, mejoré la calidad de las tomas y reemplacé la toma del dron por una vista aérea hecha con IA.</p>
-          <span class="btn off">Video próximamente</span>
+          <a class="btn" href="https://www.instagram.com/p/DfyHXkTRjpi/" data-ig="https://www.instagram.com/p/DfyHXkTRjpi/" target="_blank" rel="noopener">Ver el video</a>
         </div>
       </article>
 
@@ -222,5 +232,23 @@ footer b{color:var(--ink)}
   </footer>
 </div>
 
+<dialog class="vid" id="vid"><div class="caja"><button class="cerrar" id="vid-cerrar" type="button">Cerrar ✕</button><div id="vid-cont"></div></div></dialog>
+<script>
+(function(){
+  var d=document.getElementById('vid'),cont=document.getElementById('vid-cont'),cargado=false;
+  function abrirIG(url){
+    if(!d.showModal){window.open(url,'_blank');return;}
+    cont.innerHTML='<blockquote class="instagram-media" data-instgrm-permalink="'+url+'?utm_source=ig_embed" data-instgrm-version="14"><a href="'+url+'" target="_blank" rel="noopener">Ver en Instagram</a></blockquote>';
+    d.showModal();
+    if(window.instgrm){window.instgrm.Embeds.process();}
+    else if(!cargado){cargado=true;var s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.appendChild(s);}
+  }
+  document.querySelectorAll('[data-ig]').forEach(function(el){el.addEventListener('click',function(ev){ev.preventDefault();abrirIG(el.getAttribute('data-ig'));});});
+  function cerrar(){d.close();cont.innerHTML='';}
+  document.getElementById('vid-cerrar').addEventListener('click',cerrar);
+  d.addEventListener('click',function(ev){if(ev.target===d)cerrar();});
+  d.addEventListener('cancel',function(){cont.innerHTML='';});
+})();
+</script>
 </body>
 </html>
