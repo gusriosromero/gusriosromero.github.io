@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gustavo Ríos · IA para la vida de todos los días</title>
+<meta name="description" content="Ingeniero de Villa Elisa, Paraguay. Hago videos y herramientas con IA para la vida de todos los días.">
+<meta property="og:title" content="Gustavo Ríos">
+<meta property="og:description" content="Videos y herramientas con IA para la vida de todos los días. Gira México 2026 con Acuarela Mimbi.">
+<meta property="og:image" content="https://gusriosromero.github.io/img/presentacion.jpg">
+<meta property="og:url" content="https://gusriosromero.github.io/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14213d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}img{max-width:100%}
+/* Layout: una columna de lectura, grilla de trabajos que pasa a 1 columna en celular */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#14213d; --muted:#56607a; --line:#dfe3ee;
+  --red:#d03a2c; --blue:#2450b8; --chip:#eef2fb;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1524; --surface:#172036; --ink:#eef1f8; --muted:#a3adc4; --line:#2a3550;
+  --red:#ff6b5c; --blue:#7fa2ff; --chip:#1f2a45; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1524; --surface:#172036; --ink:#eef1f8; --muted:#a3adc4; --line:#2a3550;
+  --red:#ff6b5c; --blue:#7fa2ff; --chip:#1f2a45; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.note{margin-top:20px;font-size:13px;color:var(--muted);background:var(--chip);border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
+header.hero{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding-block:48px 36px}
+.avatar{width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--red) 0 33%,var(--surface) 0 66%,var(--blue) 0);display:grid;place-items:center}
+.avatar span{width:104px;height:104px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:38px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,56px);line-height:1.02;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:clamp(17px,2.2vw,20px);margin:0 0 14px;max-width:38ch}
+.lead b{color:var(--red);font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:14px}
+.meta a{color:var(--blue);font-weight:600;text-decoration:none}
+h2{font-family:var(--display);font-weight:800;font-size:28px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px;max-width:60ch}
+section{padding-block:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.thumb{position:relative;aspect-ratio:4/5;background:var(--chip);overflow:hidden;max-width:100%}
+.thumb.h{aspect-ratio:16/10}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.tag{position:absolute;left:12px;top:12px;background:rgba(10,15,30,.78);color:#fff;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 9px;border-radius:999px}
+.body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-family:var(--display);font-weight:800;font-size:21px;line-height:1.15;margin:0}
+.credit{font-size:13px;color:var(--muted);margin:-4px 0 0}
+dl{margin:0;display:grid;gap:8px}
+dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dd{margin:0;font-size:15px}
+.ia{margin-top:auto;background:var(--chip);border-radius:10px;padding:10px 12px;font-size:14px}
+.ia b{color:var(--blue)}
+.btn{display:inline-block;align-self:flex-start;font-weight:600;font-size:14px;color:var(--red);text-decoration:none;border-bottom:2px solid currentColor}
+.btn.off{color:var(--muted);border-bottom-style:dashed}
+.soon{border:2px dashed var(--line);border-radius:14px;padding:26px;display:grid;gap:8px;align-content:center;background:transparent}
+.soon h3{font-family:var(--display);font-weight:800;font-size:21px;margin:0}
+.soon p{margin:0;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-block:28px 40px;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+@media (max-width:560px){header.hero{grid-template-columns:1fr;gap:18px;padding-block:32px 20px}.avatar{width:92px;height:92px}.avatar span{width:80px;height:80px;font-size:30px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="avatar" aria-hidden="true"><span>GR</span></div>
+    <div>
+      <h1>Gustavo Ríos</h1>
+      <p class="lead">Ingeniero de Villa Elisa. Hago videos y herramientas con IA <b>para la vida de todos los días</b>.</p>
+      <div class="meta">
+        <span>Villa Elisa, Paraguay</span>
+        <a href="https://www.instagram.com/gusriosromero/" target="_blank" rel="noopener">Instagram @GusRiosRomero</a>
+        <a href="https://www.tiktok.com/@gusriosromero" target="_blank" rel="noopener">TikTok @GusRiosRomero</a>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <h2>Trabajos</h2>
+    <p class="sub">Gira México 2026 del elenco Acuarela Mimbi. Yo viajo como staff y me encargo de filmar, editar y organizar. Cada trabajo cuenta qué había que resolver y cómo me ayudó la IA.</p>
+    <div class="grid">
+
+      <article class="card">
+        <div class="thumb h"><img loading="lazy" src="img/presentacion.jpg" alt="Globo terráqueo con el recorrido de Paraguay a México"><span class="tag">VIDEO · 2:10</span></div>
+        <div class="body">
+          <h3>Presentación de la gira México 2026</h3>
+          <p class="credit">Video para Acuarela Mimbi</p>
+          <dl>
+            <dt>El desafío</dt><dd>Presentar la quinta gira internacional con 14 bailarines en un día de rodaje. El viento no dejó volar el dron.</dd>
+            <dt>Resultado</dt><dd>Video oficial de la gira, en versión para redes y para pantalla grande.</dd>
+          </dl>
+          <p class="ia"><b>Con IA:</b> armé el montaje y los subtítulos, mejoré la calidad de las tomas y reemplacé la toma del dron por una vista aérea hecha con IA.</p>
+          <span class="btn off">Video próximamente</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img loading="lazy" src="img/nayarit.jpg" alt="Pareja bailando frente al río con el cartel San Blas 2026"><span class="tag">REEL · 47 s</span></div>
+        <div class="body">
+          <h3>Saludo a Nayarit</h3>
+          <p class="credit">Video para Acuarela Mimbi</p>
+          <dl>
+            <dt>El desafío</dt><dd>El festival de México pidió un video saludando a cada pueblo donde vamos a bailar, para mostrar a sus auspiciantes. Lo necesitaban en el día.</dd>
+            <dt>Resultado</dt><dd>Lo usó la organización del festival con sus auspiciantes.</dd>
+          </dl>
+          <p class="ia"><b>Con IA:</b> pasé a texto todo lo que se habló en las tomas para encontrar rápido quién nombraba cada pueblo, y armé los subtítulos.</p>
+          <span class="btn off">Video próximamente</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img loading="lazy" src="img/app.jpg" alt="Pantalla de la aplicación de la gira en un celular"><span class="tag">APLICACIÓN</span></div>
+        <div class="body">
+          <h3>La aplicación de la gira</h3>
+          <p class="credit">Para el elenco Acuarela Mimbi</p>
+          <dl>
+            <dt>El desafío</dt><dd>15 personas, 17 días de viaje. Que nadie se pierda un horario ni un vuelo, y que la música de los ensayos ande sin internet.</dd>
+            <dt>Resultado</dt><dd>Todo el elenco la tiene en el celular: recorrido, lugares, lista de valija, cuenta regresiva y conversor de guaraníes a pesos.</dd>
+          </dl>
+          <p class="ia"><b>Con IA:</b> la hice explicándole con mis palabras lo que necesitaba, como a un amigo. No tuve que programar todo yo.</p>
+          <span class="btn off">Video de muestra próximamente</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img loading="lazy" src="img/adelanto.jpg" alt="Parejas bailando polca frente al río"><span class="tag">REEL · 39 s</span></div>
+        <div class="body">
+          <h3>Adelanto: "Muy pronto"</h3>
+          <p class="credit">Video para Acuarela Mimbi</p>
+          <dl>
+            <dt>El desafío</dt><dd>Generar ganas antes del anuncio oficial, con las mismas tomas del rodaje pero sin quemar la sorpresa.</dd>
+            <dt>Resultado</dt><dd>Publicado por el elenco en Instagram y compartido en el grupo de la gira.</dd>
+          </dl>
+          <p class="ia"><b>Con IA:</b> elegí las mejores tomas y armé los textos y la animación del recorrido.</p>
+          <span class="btn off">Video próximamente</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb"><img loading="lazy" src="img/sanroque.jpg" alt="Bailarinas de blanco en la serenata nocturna"><span class="tag">REEL · 44 s</span></div>
+        <div class="body">
+          <h3>Serenata a San Roque</h3>
+          <p class="credit">Video para Acuarela Mimbi</p>
+          <dl>
+            <dt>El desafío</dt><dd>Filmar de noche, con poca luz y solo con el celular, una presentación en la capilla.</dd>
+            <dt>Resultado</dt><dd>Reel para las redes del elenco.</dd>
+          </dl>
+          <p class="ia"><b>Con IA:</b> ordené las tomas al ritmo de la música.</p>
+          <span class="btn off">Video próximamente</span>
+        </div>
+      </article>
+
+      <article class="soon">
+        <h3>Diario de la gira</h3>
+        <p>Del 30 de noviembre al 16 de diciembre, desde San Blas, Nayarit. Acá se van a ir sumando los videos del viaje.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Con qué trabajo</h2>
+    <p class="sub">Nada de equipos caros. Lo que uso cabe en una mochila.</p>
+    <div class="tools">
+      <span>Cámara de mano DJI Pocket 3</span><span>Celular con estabilizador</span><span>Micrófonos inalámbricos</span><span>CapCut</span><span>Inteligencia artificial</span>
+    </div>
+  </section>
+
+  <footer>
+    <b>¿Querés empezar a usar la IA en tu día a día?</b> Escribime por Instagram o TikTok: <b>@GusRiosRomero</b>
+  </footer>
+</div>
+
+</body>
+</html>
