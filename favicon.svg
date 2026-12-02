@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <circle cx="32" cy="32" r="31" fill="#2450b8"/>
+  <path d="M32 1a31 31 0 0 1 0 62z" fill="#d03a2c"/>
+  <circle cx="32" cy="32" r="26" fill="#14213d"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="27" fill="#ffffff" letter-spacing="-1">GR</text>
+</svg>
